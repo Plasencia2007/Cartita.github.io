@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 Para ti, Xiomara 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffeef2, #f0d9ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #333;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #d1477a;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.8s ease;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .main-img {
+      width: 280px;
+      height: auto;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    #screen4 .main-img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+    }
+
+    .main-img:hover {
+      transform: scale(1.05);
+    }
+
+    .card {
+      background: repeating-linear-gradient(white, white 28px, #f5e6f0 29px);
+      border: 2px solid #e9c8d8;
+      padding: 32px;
+      width: 100%;
+      max-width: 500px;
+      text-align: left;
+      margin: 0 auto;
+      box-sizing: border-box;
+      box-shadow: 0 8px 24px rgba(209, 71, 122, 0.15);
+      border-radius: 12px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card h3 {
+      font-family: "Dancing Script", cursive;
+      font-size: 2.2em;
+      margin-bottom: 18px;
+      color: #c23a75;
+      text-align: center;
+    }
+
+    .card p {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.1em;
+      line-height: 1.7;
+      margin: 14px 0;
+      text-align: justify;
+      color: #444;
+    }
+
+    .signature {
+      font-family: "Dancing Script", cursive;
+      font-size: 1.6em;
+      text-align: right;
+      margin-top: 20px;
+      color: #c23a75;
+    }
+
+    .dedication {
+      font-size: 0.9em;
+      color: #888;
+      text-align: center;
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    .return-btn {
+      margin-top: 25px;
+      padding: 12px 28px;
+      font-size: 1.1em;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(to right, #ff6b9d, #ff4f81);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 79, 129, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .return-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 79, 129, 0.6);
+    }
+
+    /* ❤️ CORAZONES INFINITOS Y BRILLANTES */
+    #hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      opacity: 0;
+      animation: floatUp 8s ease-in forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.7));
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+        transform: translateY(90vh) rotate(5deg) scale(1);
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .main-img { width: 240px; }
+      #screen4 .main-img { height: 240px; }
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen active" id="screen1">
+    <h2>Hola, te llegó un correo</h2>
+    <img src="https://miffyblogs.com/wp-content/uploads/2014/08/cropped-miffy-amended-pic12.png" alt="Correo" class="main-img" onclick="handleClick(2)">
+  </div>
+  <div class="screen" id="screen2">
+    <h2>Una cartita para ti</h2>
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/034/605/655/small/pink-envelope-with-red-heart-stamp-icon-closed-love-letter-romantic-message-mail-for-valentine-s-day-wedding-date-hand-drawn-doodle-isolated-on-white-flat-cartoon-clipart-for-print-web-vector.jpg" alt="Carta" class="main-img" onclick="handleClick(3)">
+  </div>
+  <div class="screen" id="screen3">
+    <h2>¡Ábrelo!</h2>
+    <img src="https://yt3.googleusercontent.com/_LfPbw8ubekCUn7P7xXmKRykaU0ibtSU-j1RDkXVhaLPa9AeoK0eVNILQTdUWIHxwuPVz9v-tAA=s160-c-k-c0x00ffffff-no-rj" alt="Sobre" class="main-img" onclick="handleClick(4)">
+  </div>
+  <div class="screen" id="screen4">
+    <h2>¿Qué dirá?</h2>
+    <img src="https://www.shutterstock.com/image-vector/handdrawn-mail-letter-envelope-sketch-260nw-2619736343.jpg" alt="Carta lista" class="main-img" onclick="handleClick(5)">
+  </div>
+
+  <div class="screen" id="screen5">
+    <div class="card">
+      <h3 id="letterTitle"></h3>
+      <p id="p1"></p>
+      <p id="p2"></p>
+      <p id="p3"></p>
+      <p id="p4"></p>
+      <p id="p5"></p>
+      <p id="p6"></p>
+      <div class="signature" id="signature"></div>
+      <div class="dedication" id="dedication"></div>
+    </div>
+    <div style="margin-top: 20px">
+      <button class="return-btn" onclick="handleClick(1)">🔙 Regresar</button>
+    </div>
+  </div>
+
+  <div id="hearts"></div>
+
+  <script>
+    let audioContextUnlocked = false;
+    let letterOpened = false;
+    let heartInterval = null;
+
+    function unlockAudio() {
+      if (!audioContextUnlocked) {
+        const audio = new Audio();
+        audio.volume = 0;
+        audio.play().catch(() => {});
+        audioContextUnlocked = true;
+      }
+    }
+
+    document.body.addEventListener('click', unlockAudio, { once: true });
+
+    function typeWriter(element, text, callback = null) {
+      let i = 0;
+      element.innerHTML = '';
+      const speed = Math.random() * 30 + 40;
+      const timer = setInterval(() => {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(timer);
+          if (callback) callback();
+        }
+      }, speed);
+    }
+
+    function spawnHeart() {
+      const container = document.getElementById("hearts");
+      const heartEmojis = ["💖", "💗", "💓", "💕", "💞", "❤️", "🧡", "💌"];
+      const colors = ["#ff6b9d", "#ff4d88", "#ff3366", "#ff8ac5", "#ff75a0", "#ff5c99"];
+      
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      const size = 30 + Math.random() * 30;
+      heart.style.fontSize = size + "px";
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+      
+      container.appendChild(heart);
+      
+      setTimeout(() => {
+        heart.remove();
+      }, 13000);
+    }
+
+    function startHearts() {
+      if (heartInterval) return;
+      for (let i = 0; i < 15; i++) {
+        setTimeout(spawnHeart, i * 400);
+      }
+      heartInterval = setInterval(spawnHeart, 800);
+    }
+
+    function stopHearts() {
+      if (heartInterval) {
+        clearInterval(heartInterval);
+        heartInterval = null;
+        document.getElementById("hearts").innerHTML = "";
+      }
+    }
+
+    function revealContent() {
+      const paragraphs = [
+        { el: document.getElementById("p1"), text: "No sé muy bien cómo empezar esta carta, pero sentí que necesitaba escribirte lo que a veces no me animo a decirte en persona. Desde que te conocí, algo en mí cambió. No fue algo repentino, sino poco a poco… como cuando el sol empieza a salir y sin darte cuenta, ya está iluminando todo." },
+        { el: document.getElementById("p2"), text: "Me gusta la forma en que hablas, cómo me haces reír incluso cuando no tengo ganas, y esa tranquilidad que me das sin siquiera intentarlo. A veces pienso en ti sin motivo, solo porque sí, y me descubro sonriendo." },
+        { el: document.getElementById("p3"), text: "Eres alguien especial para mí. Que te valoro, te admiro y, sobre todo, te tengo un cariño enorme." },
+        { el: document.getElementById("p4"), text: "No me salen las palabras para expresar que te amo, no sé cómo explicarte lo que me haces sentir, como si fuera verano y el invierno no existiera. Te quiero tanto, tanto, tanto. Cada día te quiero más. Y luego me pregunto: ¿cómo es posible querer a alguien tanto?" },
+        { el: document.getElementById("p5"), text: "Gracias por ser como eres, por cada momento compartido, por cada sonrisa y por cada palabra de aliento. Espero que podamos seguir construyendo recuerdos juntos, porque contigo, todo parece mejor." },
+        { el: document.getElementById("p6"), text: "Y, ¿a dónde vamos? A un lugar mejor, sin gente tan mala que solo critica a los demás… donde solo seremos tú y yo." },
+      ];
+      const signature = { el: document.getElementById("signature"), text: "Con mucho cariño,Jhonson P. 💌" };
+      const dedication = { el: document.getElementById("dedication"), text: "Escrito con amor el 9 de diciembre de 2025 🌙" };
+
+      // Vaciar primero (por si acaso)
+      paragraphs.forEach(p => p.el.innerHTML = '');
+      signature.el.innerHTML = '';
+      dedication.el.innerHTML = '';
+
+      let delay = 0;
+      paragraphs.forEach((p, i) => {
+        setTimeout(() => {
+          typeWriter(p.el, p.text);
+        }, delay);
+        delay += 2000 + (p.text.length * 20);
+      });
+
+      setTimeout(() => {
+        typeWriter(signature.el, signature.text);
+      }, delay + 1000);
+      setTimeout(() => {
+        typeWriter(dedication.el, dedication.text);
+      }, delay + 3000);
+    }
+
+    function playLetterSound() {
+      if (letterOpened) return;
+      letterOpened = true;
+      const audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-love-melody-3180.mp3");
+      audio.volume = 0.5;
+      audio.play().catch(() => {});
+    }
+
+    function showScreen(num) {
+      document.querySelector('.screen.active')?.classList.remove('active');
+      document.getElementById('screen' + num).classList.add('active');
+      if (num !== 5) {
+        stopHearts();
+      }
+    }
+
+    function handleClick(screenNum) {
+      unlockAudio();
+      if (screenNum === 5 && !letterOpened) {
+        playLetterSound();
+        showScreen(5);
+        startHearts();
+        setTimeout(() => {
+          typeWriter(document.getElementById("letterTitle"), "Querida Xiomara D.,", revealContent);
+        }, 300);
+      } else {
+        showScreen(screenNum);
+      }
+    }
+  </script>
+</body>
+</html>
