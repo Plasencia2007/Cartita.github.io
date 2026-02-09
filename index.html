@@ -12,6 +12,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <div class="screen active" id="screen1">
       <h2>Hola, te llegó un correo</h2>
@@ -76,6 +77,7 @@
     <div class="screen" id="screen5">
       <div class="card">
         <h3 id="letterTitle"></h3>
+
         <div id="letterContent">
           <p id="p1"></p>
           <p id="p2"></p>
@@ -97,45 +99,30 @@
             "
           ></p>
         </div>
+
         <div class="signature" id="signature"></div>
+        <div class="signature" id="signature2" style="margin-top: 5px"></div>
         <div class="dedication" id="dedication"></div>
+
+        <!-- ✅ SIN display:none inline -->
+        <button id="giftBtn" class="return-btn pulse" onclick="openModal()">
+          ✨ Ver regalo nuevamente ✨
+        </button>
       </div>
-      <button
-        id="giftBtn"
-        class="return-btn pulse"
-        style="display: none; margin: 40px auto 60px auto"
-        onclick="openModal()"
-      >
-        ✨ Ver regalo nuevamente ✨
-      </button>
-      <button
-        id="backBtn"
-        class="return-btn"
-        style="
-          display: none;
-          margin: 10px auto 60px auto;
-          background: #999;
-          font-size: 1rem;
-          opacity: 0.8;
-        "
-        onclick="resetApp()"
-      >
-        🔙 Regresar al inicio
-      </button>
     </div>
 
-    <!-- Modal para el aniversario -->
+    <!-- Modal -->
     <div id="anniversaryModal" class="modal">
       <div class="modal-content">
-        <h2 class="modal-title">¡Felices 2 meses! ❤️</h2>
+        <span class="modal-heart-icon">❤️</span>
+        <h2 class="modal-title">¡FELIZ 2 MESES!</h2>
         <div class="gif-container">
-          <img
-            src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3B1ejBicWVmZ3B5NHRrdHh4ZnY4Znd3NHRrdHh4ZnY4Znd3NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4pTdcifPKUYMlS7u/giphy.gif"
-            alt="Aniversario"
-          />
+          <img src="bear.gif" alt="Osito Cariñoso" />
         </div>
-        <p style="color: #666; font-size: 1.1rem">
-          Eres lo mejor que me ha pasado. Gracias por cada momento juntos. ❤️
+        <p>
+          Eres lo mejor que me ha pasado en la vida. <br />
+          Gracias por estos dos meses tan increíbles a tu lado. <br />
+          <strong>¡Te amo con todo mi corazón! ❤️</strong>
         </p>
         <button class="close-modal" onclick="resetApp()">
           Regresar al inicio 🔙
@@ -158,35 +145,35 @@
 
       function startMusic() {
         const music = document.getElementById("romanticMusic");
-        if (music) {
-          music.play().then(() => {
-            audioContextUnlocked = true;
-          }).catch((e) => {
-            console.log("Esperando interacción para audio:", e);
-          });
-        }
+        if (!music) return;
+        music
+          .play()
+          .then(() => (audioContextUnlocked = true))
+          .catch(() => {});
       }
 
       function unlockAudio() {
-        if (!audioContextUnlocked) {
-          const music = document.getElementById("romanticMusic");
-          // Pequeño truco para iOS: reproducir y pausar un segundo de silencio o el mismo audio
-          music.play().then(() => {
-            audioContextUnlocked = true;
-          }).catch(() => {
-            // Si falla, intentamos con el audio silencioso
-            const silentAudio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+        if (audioContextUnlocked) return;
+        const music = document.getElementById("romanticMusic");
+        if (!music) return;
+
+        music
+          .play()
+          .then(() => (audioContextUnlocked = true))
+          .catch(() => {
+            const silentAudio = new Audio(
+              "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA",
+            );
             silentAudio.play().catch(() => {});
           });
-        }
       }
 
-      // Escuchar múltiples eventos para asegurar desbloqueo en móviles
-      ["click", "touchstart", "mousedown"].forEach(event => {
+      ["click", "touchstart", "mousedown"].forEach((event) => {
         document.body.addEventListener(event, unlockAudio, { once: true });
       });
 
       async function typeWriter(element, text, speed = 40) {
+        if (!element) return;
         element.innerHTML = "";
         for (let i = 0; i < text.length; i++) {
           element.innerHTML += text.charAt(i);
@@ -206,36 +193,31 @@
         heart.innerHTML =
           heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
 
-        const startX = Math.random() * 100;
-        heart.style.left = startX + "vw";
+        heart.style.left = Math.random() * 100 + "vw";
         heart.style.fontSize = 20 + Math.random() * 30 + "px";
         heart.style.opacity = "0";
-
-        const duration = 6 + Math.random() * 4;
-        heart.style.animationDuration = duration + "s";
+        heart.style.animationDuration = 6 + Math.random() * 4 + "s";
 
         container.appendChild(heart);
-
-        setTimeout(() => heart.remove(), duration * 1000);
+        setTimeout(() => heart.remove(), 10000);
       }
 
       function startHearts() {
         if (heartInterval) return;
-        // Initial burst
-        for (let i = 0; i < 15; i++) {
-          setTimeout(spawnHeart, i * 300);
-        }
+        for (let i = 0; i < 15; i++) setTimeout(spawnHeart, i * 300);
         heartInterval = setInterval(spawnHeart, 600);
       }
 
       function stopHearts() {
-        if (heartInterval) {
-          clearInterval(heartInterval);
-          heartInterval = null;
-        }
+        if (!heartInterval) return;
+        clearInterval(heartInterval);
+        heartInterval = null;
       }
 
       function fireConfetti() {
+        // ✅ No rompe si confetti no cargó
+        if (typeof confetti !== "function") return;
+
         const duration = 5 * 1000;
         const animationEnd = Date.now() + duration;
         const defaults = {
@@ -249,47 +231,55 @@
           return Math.random() * (max - min) + min;
         }
 
-        const interval = setInterval(function () {
+        const interval = setInterval(() => {
           const timeLeft = animationEnd - Date.now();
-
-          if (timeLeft <= 0) {
-            return clearInterval(interval);
-          }
+          if (timeLeft <= 0) return clearInterval(interval);
 
           const particleCount = 50 * (timeLeft / duration);
-          // since particles fall down, start a bit higher than random
-          confetti(
-            Object.assign({}, defaults, {
-              particleCount,
-              origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
-              colors: ["#ff6b9d", "#ff4f81", "#d1477a"],
-              shapes: ["circle"],
-              scalar: randomInRange(0.4, 1),
-            }),
-          );
-          confetti(
-            Object.assign({}, defaults, {
-              particleCount,
-              origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
-              colors: ["#ff6b9d", "#ff4f81", "#d1477a"],
-              shapes: ["circle"],
-              scalar: randomInRange(0.4, 1),
-            }),
-          );
+
+          confetti({
+            ...defaults,
+            particleCount,
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+            colors: ["#ff6b9d", "#ff4f81", "#d1477a"],
+            shapes: ["circle"],
+            scalar: randomInRange(0.4, 1),
+          });
+
+          confetti({
+            ...defaults,
+            particleCount,
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+            colors: ["#ff6b9d", "#ff4f81", "#d1477a"],
+            shapes: ["circle"],
+            scalar: randomInRange(0.4, 1),
+          });
         }, 250);
 
-        // Heart burst
         const scalar = 2;
         const heart = confetti.shapeFromText({ text: "❤️", scalar });
-
         confetti({
           shapes: [heart],
-          particleCount: 80,
+          particleCount: 60,
           spread: 70,
           origin: { y: 0.6 },
           colors: ["#ff6b9d", "#ff4f81", "#d1477a"],
           scalar,
         });
+      }
+
+      function showButtons() {
+        const giftBtn = document.getElementById("giftBtn");
+        const backBtn = document.getElementById("backBtn");
+        if (giftBtn) giftBtn.classList.add("visible");
+        if (backBtn) backBtn.classList.add("visible");
+      }
+
+      function hideButtons() {
+        const giftBtn = document.getElementById("giftBtn");
+        const backBtn = document.getElementById("backBtn");
+        if (giftBtn) giftBtn.classList.remove("visible");
+        if (backBtn) backBtn.classList.remove("visible");
       }
 
       async function revealContent() {
@@ -320,11 +310,11 @@
           },
           {
             el: document.getElementById("p7"),
-            text: "Aunque me siento triste por muchas cosas, pero contigo a mi lado aprendo cosas nuevas. Aprendí a ser un poco más feliz viendo cosas de mi alrededor que antes no sabía que me harían muy feliz, aúnque sean chiquititas jasjaj por ejemplo: viendo flores, animalitos, árboles y comida jajaj",
+            text: "Aunque me siento triste por muchas cosas, pero contigo a mi lado aprendo cosas nuevas. Aprendí a ser un poco más feliz viendo flores, animalitos, árboles y comida jajaj",
           },
           {
             el: document.getElementById("p8"),
-            text: "Me hace feliz recordarte en cada cosa, también me siento feliz cuando te escucho muy feliz, es fácil contagiarme tu felicidad. En este tiempo no perfecto, gracias por todo este tiempo y es algo que jamás olvidaré.",
+            text: "Me hace feliz recordarte en cada cosa, también me siento feliz cuando te escucho muy feliz, es fácil contagiarme tu felicidad.",
           },
           {
             el: document.getElementById("p9"),
@@ -335,9 +325,14 @@
             text: "Te quiero mucho, amor mío. ❤️",
           },
         ];
+
         const signature = {
           el: document.getElementById("signature"),
-          text: "Con mucho cariño, Yessi 💌",
+          text: "De: Balerina capuchina 🩰",
+        };
+        const signature2 = {
+          el: document.getElementById("signature2"),
+          text: "Para: Capuchino asesino ☕",
         };
         const dedication = {
           el: document.getElementById("dedication"),
@@ -350,31 +345,39 @@
         }
 
         await typeWriter(signature.el, signature.text, 25);
+        await typeWriter(signature2.el, signature2.text, 25);
         await typeWriter(dedication.el, dedication.text, 20);
 
+        // ✅ Botones SIEMPRE se muestran
+        showButtons();
+
+        // Confetti no rompe
         fireConfetti();
 
-        // Mostrar botones de abajo y abrir modal
-        const giftBtn = document.getElementById("giftBtn");
-        const backBtn = document.getElementById("backBtn");
+        // Abre el modal
+        openModal();
 
-        if (giftBtn) giftBtn.style.setProperty("display", "flex", "important");
-        if (backBtn) backBtn.style.setProperty("display", "flex", "important");
-
+        // Scroll abajo para ver botones
         setTimeout(() => {
-          openModal();
-          if (giftBtn)
-            giftBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 800);
+          window.scrollTo({
+            top:
+              document.body.scrollHeight ||
+              document.documentElement.scrollHeight,
+            behavior: "smooth",
+          });
+        }, 300);
       }
 
       function openModal() {
-        document.getElementById("anniversaryModal").classList.add("show");
+        const modal = document.getElementById("anniversaryModal");
+        if (!modal) return;
+        modal.classList.add("show");
         fireConfetti();
       }
 
       function closeModal() {
-        document.getElementById("anniversaryModal").classList.remove("show");
+        const modal = document.getElementById("anniversaryModal");
+        if (modal) modal.classList.remove("show");
       }
 
       function playLetterSound() {
@@ -395,7 +398,6 @@
 
       async function handleClick(screenNum) {
         unlockAudio();
-
         startMusic();
 
         if (screenNum === 5 && !letterOpened) {
@@ -403,6 +405,7 @@
           playLetterSound();
           showScreen(5);
           startHearts();
+
           await typeWriter(
             document.getElementById("letterTitle"),
             "Principito Joseph,",
@@ -417,7 +420,10 @@
       function resetApp() {
         letterOpened = false;
         stopHearts();
-        document.getElementById("hearts").innerHTML = "";
+
+        const hearts = document.getElementById("hearts");
+        if (hearts) hearts.innerHTML = "";
+
         [
           "letterTitle",
           "p1",
@@ -431,16 +437,14 @@
           "p9",
           "p10",
           "signature",
+          "signature2",
           "dedication",
         ].forEach((id) => {
-          document.getElementById(id).innerHTML = "";
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = "";
         });
-        document
-          .getElementById("giftBtn")
-          .style.setProperty("display", "none", "important");
-        document
-          .getElementById("backBtn")
-          .style.setProperty("display", "none", "important");
+
+        hideButtons();
         closeModal();
         showScreen(1);
       }
